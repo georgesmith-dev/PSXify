@@ -18,13 +18,16 @@ import bpy
 from bpy.props import BoolProperty, FloatProperty, IntProperty
 from bpy.types import Operator, Panel, PropertyGroup
 
+
 # Classes:
 class JITTER_OT_add(Operator):
     # Adds jitter displacement modifier
     pass
 
+
 def apply_jitter_modifiers():
-    pass # Perhaps we may need this seperate?
+    pass  # Perhaps we may need this seperate?
+
 
 # Panel
 class JITTER_PT_my_custom_panel(bpy.types.Panel):
@@ -40,9 +43,12 @@ class JITTER_PT_my_custom_panel(bpy.types.Panel):
     def draw(self, context):
         """define the layout of the panel"""
         row = self.layout.row()
-        row.operator("mesh.primitive_cube_add", text="Add cube") # added cube as placeholder
+        row.operator(
+            "mesh.primitive_cube_add", text="Add cube"
+        )  # added cube as placeholder
 
-        self.layout.separator() # seperator in the panel
+        self.layout.separator()  # seperator in the panel
+
 
 # Register
 def register():
@@ -52,6 +58,7 @@ def register():
 # Unregister
 def unregister():
     bpy.utils.unregister_class(JITTER_PT_my_custom_panel)
+
 
 register()
 
