@@ -22,11 +22,19 @@ from bpy.types import Operator, Panel, PropertyGroup
 # Classes:
 class JITTER_OT_add(Operator):
     # Adds jitter displacement modifier
-    pass
+    bl_idname = "jitter.add"
+    bl_label = "Adds displacement jitter to object"
 
+    def execute(self, context):
+        obj = bpy.context.active_object
 
-def apply_jitter_modifiers():
-    pass  # Perhaps we may need this seperate?
+        if obj and obj.type == "MESH":
+            bpy.ops.object.modifier_add(type="DISPLACE")
+            return {"FINISHED"}
+        else:
+            print("Jitter cannot be applied to selected item.")
+            return {"CANCELLED"}
+
 
 
 # Panel
@@ -42,22 +50,22 @@ class JITTER_PT_my_custom_panel(bpy.types.Panel):
 
     def draw(self, context):
         """define the layout of the panel"""
-        row = self.layout.row()
-        row.operator(
-            "mesh.primitive_cube_add", text="Add cube"
-        )  # added cube as placeholder
+        row = self.layout.row(align=True)
+        row.operator("jitter.add", text="Add jitter")
 
         self.layout.separator()  # seperator in the panel
 
 
 # Register
 def register():
+    bpy.utils.register_class(JITTER_OT_add)
     bpy.utils.register_class(JITTER_PT_my_custom_panel)
 
 
 # Unregister
 def unregister():
     bpy.utils.unregister_class(JITTER_PT_my_custom_panel)
+    bpy.utils.unregister_class(JITTER_OT_add)
 
 
 register()
