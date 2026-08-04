@@ -29,11 +29,29 @@ class JITTER_OT_add(Operator):
         obj = bpy.context.active_object
 
         if obj and obj.type == "MESH":
+            # Displacement modifier
             bpy.ops.object.modifier_add(type="DISPLACE")
+
+            # Displacement settings
+            bpy.context.object.modifiers["Displace"].texture_coords = 'GLOBAL'
+            bpy.ops.object.modifier_set_active(modifier="Displace")
+            bpy.context.object.modifiers["Displace"].direction = 'RGB_TO_XYZ'
+            bpy.context.object.modifiers["Displace"].space = 'GLOBAL'
+            bpy.context.object.modifiers["Displace"].strength = 0.015 # Maybe strength should be a slider before it is applied?
+
+            # Displacement texture
+            # It adds the displacement modifier and settings fine but is unable to apply this texture
+            bpy.ops.texture.new()
+            bpy.data.textures["Texture"].type = 'CLOUDS'
+            bpy.data.textures["Texture"].noise_basis = 'CELL_NOISE'
+            bpy.data.textures["Texture"].noise_scale = 0.5
+
             return {"FINISHED"}
         else:
             print("Jitter cannot be applied to selected item.")
             return {"CANCELLED"}
+
+
 
 
 
