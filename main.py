@@ -3,12 +3,12 @@
 
 bl_info = {
     "name": "PSXify",
-    "description": "Apply displacement modifier",
+    "description": "Apply Playstation inspired displacement modifier",
     "author": "George Wilding",
-    "version": (0, 0, 1),
+    "version": (0, 7),
     "blender": (5, 2, 0),
     "location": "3D Viewport > Sidebar > Panel",
-    "doc_url": "INSERT GITHUB LINK",
+    "doc_url": "https://github.com/georgesmith-dev/PSXify/blob/main/main.py",
     "category": "Modifier",
 }
 
@@ -31,28 +31,30 @@ class JITTER_OT_add(Operator):
         if obj and obj.type == "MESH":
             # Displacement modifier
             bpy.ops.object.modifier_add(type="DISPLACE")
+            displace_mod = obj.modifiers[
+                "Displace"
+            ]  # Get thew new displace modifier from the obj modifier list
 
-            # Displacement settings
-            bpy.context.object.modifiers["Displace"].texture_coords = 'GLOBAL'
-            bpy.ops.object.modifier_set_active(modifier="Displace")
-            bpy.context.object.modifiers["Displace"].direction = 'RGB_TO_XYZ'
-            bpy.context.object.modifiers["Displace"].space = 'GLOBAL'
-            bpy.context.object.modifiers["Displace"].strength = 0.015 # Maybe strength should be a slider before it is applied?
+            # bpy.ops -> action | obj.modifiers[] -> gives you obj to edit
 
-            # Displacement texture
-            # It adds the displacement modifier and settings fine but is unable to apply this texture
-            bpy.ops.texture.new()
-            bpy.data.textures["Texture"].type = 'CLOUDS'
-            bpy.data.textures["Texture"].noise_basis = 'CELL_NOISE'
-            bpy.data.textures["Texture"].noise_scale = 0.5
+            # Noise texture
+            tex = bpy.data.textures.new(name="Noise", type="CLOUDS")
+            displace_mod.texture = tex  # Assign texture to displace modifier
+
+            # Custom displacement settings
+            displace_mod.texture_coords = "GLOBAL"
+            displace_mod.direction = "RGB_TO_XYZ"
+            displace_mod.space = "GLOBAL"
+            displace_mod.strength = 0.015
+
+            # Custom noise settings
+            tex.noise_basis = "CELL_NOISE"
+            tex.noise_scale = 0.5
 
             return {"FINISHED"}
         else:
             print("Jitter cannot be applied to selected item.")
             return {"CANCELLED"}
-
-
-
 
 
 # Panel
